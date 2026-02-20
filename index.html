@@ -1,0 +1,700 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ramadan Mubarak 2026 - Sehri & Iftar Timings</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            min-height: 100vh;
+            background: linear-gradient(135deg, #1e1e2f, #2d2d44, #1a1a2e);
+            background-size: 400% 400%;
+            animation: gradientBG 15s ease infinite;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+            position: relative;
+            overflow-x: hidden;
+        }
+
+        @keyframes gradientBG {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        /* Crescent Moon Animation */
+        .moon {
+            position: absolute;
+            top: 20px;
+            right: 50px;
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            box-shadow: 15px 10px 0px 0px #f1c40f;
+            transform: rotate(15deg);
+            animation: float 4s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: rotate(15deg) translateY(0); }
+            50% { transform: rotate(15deg) translateY(-15px); }
+        }
+
+        /* Stars Animation */
+        .star {
+            position: absolute;
+            background: white;
+            border-radius: 50%;
+            animation: twinkle 2s infinite;
+        }
+
+        @keyframes twinkle {
+            0%, 100% { opacity: 0.2; transform: scale(1); }
+            50% { opacity: 1; transform: scale(1.2); }
+        }
+
+        .container {
+            max-width: 1200px;
+            width: 100%;
+            z-index: 10;
+        }
+
+        /* Header Section */
+        .header {
+            text-align: center;
+            margin-bottom: 40px;
+            animation: slideDown 1s ease;
+        }
+
+        @keyframes slideDown {
+            from { opacity: 0; transform: translateY(-50px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .header h1 {
+            font-size: 3.5rem;
+            color: #f1c40f;
+            text-shadow: 0 0 20px rgba(241, 196, 15, 0.5);
+            margin-bottom: 15px;
+            letter-spacing: 2px;
+        }
+
+        .header h1 i {
+            font-style: normal;
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { text-shadow: 0 0 20px rgba(241, 196, 15, 0.5); }
+            50% { text-shadow: 0 0 40px rgba(241, 196, 15, 0.8); }
+        }
+
+        .header p {
+            color: #fff;
+            font-size: 1.2rem;
+            opacity: 0.9;
+        }
+
+        /* Location & DateTime Card */
+        .info-card {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: 30px;
+            padding: 30px;
+            margin-bottom: 30px;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            animation: zoomIn 1s ease;
+        }
+
+        @keyframes zoomIn {
+            from { opacity: 0; transform: scale(0.9); }
+            to { opacity: 1; transform: scale(1); }
+        }
+
+        .info-item {
+            text-align: center;
+            color: white;
+            padding: 20px;
+            border-radius: 20px;
+            background: rgba(255, 255, 255, 0.05);
+            transition: transform 0.3s ease;
+        }
+
+        .info-item:hover {
+            transform: translateY(-5px);
+            background: rgba(255, 255, 255, 0.1);
+        }
+
+        .info-item i {
+            font-size: 2rem;
+            display: block;
+            margin-bottom: 10px;
+            color: #f1c40f;
+        }
+
+        .info-item .label {
+            font-size: 1rem;
+            opacity: 0.8;
+            margin-bottom: 5px;
+        }
+
+        .info-item .value {
+            font-size: 1.5rem;
+            font-weight: bold;
+        }
+
+        /* Sehri & Iftar Special Cards */
+        .special-times {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 30px;
+            margin-bottom: 40px;
+        }
+
+        .special-card {
+            background: linear-gradient(145deg, rgba(241, 196, 15, 0.1), rgba(241, 196, 15, 0.05));
+            backdrop-filter: blur(10px);
+            border: 2px solid rgba(241, 196, 15, 0.3);
+            border-radius: 30px;
+            padding: 30px;
+            text-align: center;
+            animation: glow 3s ease-in-out infinite;
+            position: relative;
+            overflow: hidden;
+        }
+
+        @keyframes glow {
+            0%, 100% { box-shadow: 0 0 20px rgba(241, 196, 15, 0.3); }
+            50% { box-shadow: 0 0 40px rgba(241, 196, 15, 0.6); }
+        }
+
+        .special-card::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: linear-gradient(45deg, transparent, rgba(255, 255, 255, 0.1), transparent);
+            transform: rotate(45deg);
+            animation: shine 4s infinite;
+        }
+
+        @keyframes shine {
+            0% { transform: translateX(-100%) rotate(45deg); }
+            100% { transform: translateX(100%) rotate(45deg); }
+        }
+
+        .special-card.iftar {
+            background: linear-gradient(145deg, rgba(46, 204, 113, 0.1), rgba(46, 204, 113, 0.05));
+            border-color: rgba(46, 204, 113, 0.3);
+        }
+
+        .special-card h2 {
+            font-size: 2rem;
+            color: #f1c40f;
+            margin-bottom: 20px;
+        }
+
+        .special-card.iftar h2 {
+            color: #2ecc71;
+        }
+
+        .special-card .time {
+            font-size: 3.5rem;
+            font-weight: bold;
+            color: white;
+            margin: 20px 0;
+            text-shadow: 0 0 20px rgba(255, 255, 255, 0.5);
+        }
+
+        .special-card .subtitle {
+            font-size: 1.1rem;
+            color: rgba(255, 255, 255, 0.8);
+        }
+
+        /* Namaz Times Grid */
+        .namaz-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+
+        .namaz-card {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: 20px;
+            padding: 20px;
+            text-align: center;
+            color: white;
+            transition: all 0.3s ease;
+            animation: fadeInUp 0.5s ease forwards;
+            opacity: 0;
+            animation-fill-mode: forwards;
+        }
+
+        .namaz-card:nth-child(1) { animation-delay: 0.1s; }
+        .namaz-card:nth-child(2) { animation-delay: 0.2s; }
+        .namaz-card:nth-child(3) { animation-delay: 0.3s; }
+        .namaz-card:nth-child(4) { animation-delay: 0.4s; }
+        .namaz-card:nth-child(5) { animation-delay: 0.5s; }
+        .namaz-card:nth-child(6) { animation-delay: 0.6s; }
+
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .namaz-card:hover {
+            transform: scale(1.05);
+            background: rgba(255, 255, 255, 0.2);
+            border-color: #f1c40f;
+        }
+
+        .namaz-card .namaz-name {
+            font-size: 1.2rem;
+            margin-bottom: 10px;
+            color: #f1c40f;
+        }
+
+        .namaz-card .namaz-time {
+            font-size: 1.8rem;
+            font-weight: bold;
+        }
+
+        .namaz-card .namaz-period {
+            font-size: 0.9rem;
+            opacity: 0.7;
+            margin-top: 5px;
+        }
+
+        /* Progress Bar */
+        .progress-section {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            padding: 20px;
+            margin-top: 30px;
+        }
+
+        .progress-title {
+            color: white;
+            font-size: 1.2rem;
+            margin-bottom: 15px;
+            text-align: center;
+        }
+
+        .progress-bar-container {
+            width: 100%;
+            height: 20px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 10px;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .progress-bar {
+            height: 100%;
+            background: linear-gradient(90deg, #f1c40f, #f39c12);
+            border-radius: 10px;
+            transition: width 0.5s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .progress-bar::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.3), transparent);
+            animation: shimmer 2s infinite;
+        }
+
+        @keyframes shimmer {
+            0% { transform: translateX(-100%); }
+            100% { transform: translateX(100%); }
+        }
+
+        .progress-text {
+            color: white;
+            text-align: center;
+            margin-top: 10px;
+            font-size: 1rem;
+            opacity: 0.9;
+        }
+
+        /* Footer */
+        .footer {
+            text-align: center;
+            margin-top: 40px;
+            color: rgba(255, 255, 255, 0.6);
+            font-size: 0.9rem;
+            animation: fadeIn 2s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .header h1 {
+                font-size: 2.5rem;
+            }
+            
+            .special-times {
+                grid-template-columns: 1fr;
+            }
+            
+            .special-card .time {
+                font-size: 2.5rem;
+            }
+            
+            .moon {
+                top: 10px;
+                right: 20px;
+                width: 40px;
+                height: 40px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Decorative Elements -->
+    <div class="moon"></div>
+    <div class="star" style="top: 10%; left: 10%; width: 4px; height: 4px;"></div>
+    <div class="star" style="top: 20%; left: 20%; width: 6px; height: 6px; animation-delay: 0.5s;"></div>
+    <div class="star" style="top: 30%; left: 80%; width: 5px; height: 5px; animation-delay: 1s;"></div>
+    <div class="star" style="top: 70%; left: 15%; width: 7px; height: 7px; animation-delay: 1.5s;"></div>
+    <div class="star" style="top: 85%; left: 90%; width: 5px; height: 5px; animation-delay: 2s;"></div>
+    <div class="star" style="top: 50%; left: 50%; width: 8px; height: 8px; animation-delay: 2.5s;"></div>
+
+    <div class="container">
+        <!-- Header -->
+        <div class="header">
+            <h1>🌙 Ramadan Mubarak 2026 ✨</h1>
+            <p>السلام عليكم • Ramadan Kareem • आपका स्वागत है</p>
+        </div>
+
+        <!-- Location & DateTime Card -->
+        <div class="info-card" id="infoCard">
+            <div class="info-item">
+                <i>📍</i>
+                <div class="label">Location</div>
+                <div class="value" id="location">Detecting...</div>
+            </div>
+            <div class="info-item">
+                <i>📅</i>
+                <div class="label">Islamic Date</div>
+                <div class="value" id="hijriDate">Loading...</div>
+            </div>
+            <div class="info-item">
+                <i>📆</i>
+                <div class="label">Gregorian Date</div>
+                <div class="value" id="gregorianDate">Loading...</div>
+            </div>
+            <div class="info-item">
+                <i>⏰</i>
+                <div class="label">Current Time</div>
+                <div class="value" id="currentTime">Loading...</div>
+            </div>
+        </div>
+
+        <!-- Sehri & Iftar Special Cards -->
+        <div class="special-times">
+            <div class="special-card" id="sehriCard">
+                <h2>🌅 SEHRI</h2>
+                <div class="time" id="sehriEnd">--:--</div>
+                <div class="subtitle">समाप्त होने का समय (End Time)</div>
+                <div style="margin-top: 15px; color: #f1c40f;">खाना खत्म करने का समय</div>
+            </div>
+            <div class="special-card iftar" id="iftarCard">
+                <h2>🌆 IFTAR</h2>
+                <div class="time" id="iftarTime">--:--</div>
+                <div class="subtitle">रोज़ा खोलने का समय (Opening Time)</div>
+                <div style="margin-top: 15px; color: #2ecc71;">खजूर और पानी से इफ्तार करें</div>
+            </div>
+        </div>
+
+        <!-- Namaz Times Grid -->
+        <div class="namaz-grid" id="namazGrid">
+            <div class="namaz-card">
+                <div class="namaz-name">🌙 FAJAR</div>
+                <div class="namaz-time" id="fajarTime">--:--</div>
+                <div class="namaz-period">(Sehri ends)</div>
+            </div>
+            <div class="namaz-card">
+                <div class="namaz-name">☀️ SUNRISE</div>
+                <div class="namaz-time" id="sunriseTime">--:--</div>
+                <div class="namaz-period">(Sunrise)</div>
+            </div>
+            <div class="namaz-card">
+                <div class="namaz-name">🌤️ ZOHAR</div>
+                <div class="namaz-time" id="zoharTime">--:--</div>
+                <div class="namaz-period">(Afternoon)</div>
+            </div>
+            <div class="namaz-card">
+                <div class="namaz-name">⛅ ASAR</div>
+                <div class="namaz-time" id="asarTime">--:--</div>
+                <div class="namaz-period">(Late Afternoon)</div>
+            </div>
+            <div class="namaz-card">
+                <div class="namaz-name">🌆 MAGHRIB</div>
+                <div class="namaz-time" id="maghribTime">--:--</div>
+                <div class="namaz-period">(Iftar time)</div>
+            </div>
+            <div class="namaz-card">
+                <div class="namaz-name">🌃 ISHA</div>
+                <div class="namaz-time" id="ishaTime">--:--</div>
+                <div class="namaz-period">(Night)</div>
+            </div>
+        </div>
+
+        <!-- Progress Bar (Ramadan Day Progress) -->
+        <div class="progress-section">
+            <div class="progress-title">🌙 आज के रोज़े का समय (Today's Fast Progress)</div>
+            <div class="progress-bar-container">
+                <div class="progress-bar" id="progressBar" style="width: 0%;"></div>
+            </div>
+            <div class="progress-text" id="progressText">सेहरी से इफ्तार तक का समय</div>
+        </div>
+
+        <!-- Footer -->
+<div class="footer">
+    ⏱️ Timings are based on your location • रमज़ान मुबारक हो
+    <br>
+    <div style="margin-top: 20px; padding: 15px; border-top: 1px dashed rgba(241, 196, 15, 0.3);">
+        <span style="font-size: 1rem; color: #fff;">
+            🌙 Created by 
+            <span style="color: #f1c40f; font-weight: bold; font-size: 1.2rem;">
+                MKR-TECH-UNIVERSE
+            </span>
+            ✨
+        </span>
+        <br>
+        <span style="font-size: 0.8rem; opacity: 0.6;">© 2026 • All Rights Reserved</span>
+    </div>
+</div>
+
+    <script>
+        // Global variables
+        let userLatitude = null;
+        let userLongitude = null;
+        let prayerTimes = null;
+        let currentDate = new Date();
+
+        // Get user location
+        function getLocation() {
+            if (navigator.geolocation) {
+                navigator.geolocation.getCurrentPosition(
+                    position => {
+                        userLatitude = position.coords.latitude;
+                        userLongitude = position.coords.longitude;
+                        document.getElementById('location').innerHTML = 
+                            `${userLatitude.toFixed(4)}°N, ${userLongitude.toFixed(4)}°E`;
+                        fetchPrayerTimes();
+                    },
+                    error => {
+                        document.getElementById('location').innerHTML = '📍 Location access denied';
+                        // Default to Delhi coordinates
+                        userLatitude = 28.6139;
+                        userLongitude = 77.2090;
+                        document.getElementById('location').innerHTML = 
+                            `📍 Delhi, India (Default)`;
+                        fetchPrayerTimes();
+                    }
+                );
+            } else {
+                document.getElementById('location').innerHTML = '📍 Geolocation not supported';
+                // Default to Delhi
+                userLatitude = 28.6139;
+                userLongitude = 77.2090;
+                document.getElementById('location').innerHTML = 
+                    `📍 Delhi, India (Default)`;
+                fetchPrayerTimes();
+            }
+        }
+
+        // Fetch prayer times from Aladhan API
+        async function fetchPrayerTimes() {
+            try {
+                const date = new Date();
+                const response = await fetch(
+                    `https://api.aladhan.com/v1/timings/${date.getDate()}-${date.getMonth() + 1}-${date.getFullYear()}?latitude=${userLatitude}&longitude=${userLongitude}&method=2`
+                );
+                const data = await response.json();
+                
+                if (data.code === 200) {
+                    prayerTimes = data.data.timings;
+                    
+                    // Update Hijri date
+                    const hijri = data.data.date.hijri;
+                    document.getElementById('hijriDate').innerHTML = 
+                        `${hijri.day} ${hijri.month.en} ${hijri.year}`;
+                    
+                    // Update Gregorian date
+                    const gregorian = data.data.date.gregorian;
+                    document.getElementById('gregorianDate').innerHTML = 
+                        `${gregorian.day} ${gregorian.month.en} ${gregorian.year}`;
+                    
+                    updateAllTimes();
+                }
+            } catch (error) {
+                console.error('Error fetching prayer times:', error);
+                document.getElementById('hijriDate').innerHTML = 'Error loading date';
+                // Fallback times
+                setFallbackTimes();
+            }
+        }
+
+        // Update all times display
+        function updateAllTimes() {
+            if (!prayerTimes) return;
+
+            // Update prayer times
+            document.getElementById('fajarTime').innerHTML = formatTime(prayerTimes.Fajr);
+            document.getElementById('sunriseTime').innerHTML = formatTime(prayerTimes.Sunrise);
+            document.getElementById('zoharTime').innerHTML = formatTime(prayerTimes.Dhuhr);
+            document.getElementById('asarTime').innerHTML = formatTime(prayerTimes.Asr);
+            document.getElementById('maghribTime').innerHTML = formatTime(prayerTimes.Maghrib);
+            document.getElementById('ishaTime').innerHTML = formatTime(prayerTimes.Isha);
+
+            // Sehri ends at Fajr time
+            document.getElementById('sehriEnd').innerHTML = formatTime(prayerTimes.Fajr);
+            
+            // Iftar at Maghrib time
+            document.getElementById('iftarTime').innerHTML = formatTime(prayerTimes.Maghrib);
+
+            // Update progress bar based on current time
+            updateProgressBar();
+        }
+
+        // Format time from 24h to 12h format
+        function formatTime(time24) {
+            const [hours, minutes] = time24.split(':');
+            const hour = parseInt(hours);
+            const ampm = hour >= 12 ? 'PM' : 'AM';
+            const hour12 = hour % 12 || 12;
+            return `${hour12}:${minutes} ${ampm}`;
+        }
+
+        // Update current time every second
+        function updateCurrentTime() {
+            const now = new Date();
+            const hours = now.getHours();
+            const minutes = now.getMinutes();
+            const seconds = now.getSeconds();
+            const ampm = hours >= 12 ? 'PM' : 'AM';
+            const hours12 = hours % 12 || 12;
+            
+            document.getElementById('currentTime').innerHTML = 
+                `${hours12.toString().padStart(2, '0')}:${minutes.toString().padStart(2, '0')}:${seconds.toString().padStart(2, '0')} ${ampm}`;
+            
+            updateProgressBar();
+        }
+
+        // Update progress bar based on current time relative to Sehri and Iftar
+        function updateProgressBar() {
+            if (!prayerTimes) return;
+
+            const now = new Date();
+            
+            // Parse Sehri end (Fajr) and Iftar (Maghrib) times
+            const sehriTime = prayerTimes.Fajr.split(':');
+            const iftarTime = prayerTimes.Maghrib.split(':');
+            
+            const sehri = new Date(now);
+            sehri.setHours(parseInt(sehriTime[0]), parseInt(sehriTime[1]), 0);
+            
+            const iftar = new Date(now);
+            iftar.setHours(parseInt(iftarTime[0]), parseInt(iftarTime[1]), 0);
+
+            // If Iftar is before Sehri (next day), adjust Iftar to next day
+            if (iftar < sehri) {
+                iftar.setDate(iftar.getDate() + 1);
+            }
+
+            // Calculate progress
+            const totalDuration = iftar - sehri;
+            const currentDuration = now - sehri;
+            
+            let progress = 0;
+            let status = '';
+
+            if (now < sehri) {
+                // Before Sehri
+                progress = 0;
+                status = '🌙 रात का समय - सेहरी का इंतजार';
+            } else if (now > iftar) {
+                // After Iftar
+                progress = 100;
+                status = '🌃 इफ्तार हो चुका है - कल की सेहरी का इंतजार';
+            } else {
+                // During fast
+                progress = (currentDuration / totalDuration) * 100;
+                const remaining = iftar - now;
+                const hours = Math.floor(remaining / 3600000);
+                const minutes = Math.floor((remaining % 3600000) / 60000);
+                status = `⏳ रोज़ा जारी - इफ्तार में ${hours} घंटे ${minutes} मिनट बाकी`;
+            }
+
+            document.getElementById('progressBar').style.width = `${Math.min(100, Math.max(0, progress))}%`;
+            document.getElementById('progressText').innerHTML = status;
+        }
+
+        // Fallback times if API fails
+        function setFallbackTimes() {
+            const fallbackTimes = {
+                Fajr: '05:00',
+                Sunrise: '06:30',
+                Dhuhr: '12:30',
+                Asr: '16:00',
+                Maghrib: '18:45',
+                Isha: '20:00'
+            };
+            
+            prayerTimes = fallbackTimes;
+            
+            document.getElementById('hijriDate').innerHTML = '1 Ramadan 1445';
+            document.getElementById('gregorianDate').innerHTML = '11 March 2024';
+            
+            updateAllTimes();
+        }
+
+        // Initialize everything
+        function init() {
+            getLocation();
+            
+            // Update current time every second
+            setInterval(updateCurrentTime, 1000);
+            
+            // Refresh prayer times every hour (in case of date change)
+            setInterval(() => {
+                currentDate = new Date();
+                fetchPrayerTimes();
+            }, 3600000);
+        }
+
+        // Start the application
+        window.onload = init;
+    </script>
+</body>
+</html>
